@@ -72,7 +72,7 @@ function Page() {
             ].map((f) => (
               <div key={f.l}>
                 <div className="mb-2 flex justify-between text-sm"><span>{f.l}</span><span className="font-mono">{fmt(f.v)}</span></div>
-                <Slider value={[f.v]} min={f.min} max={f.max} step={f.step} onValueChange={([x]) => f.set(x)} aria-label={f.l} />
+                <Slider value={[f.v]} min={f.min} max={f.max} step={f.step} onValueChange={([x]) => f.set(x ?? f.v)} aria-label={f.l} />
               </div>
             ))}
           </div>
