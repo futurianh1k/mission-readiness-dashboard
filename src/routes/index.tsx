@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Grid, Kpi, Note, PageHeader, Panel, StatusTag, type Status } from "@/components/kit";
 import { data, anomalyCount } from "@/lib/data";
+import { TacticalMap } from "@/components/tactical-map";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -38,6 +39,10 @@ function Index() {
         <Kpi label="에지 동기화 일치율" value={`${s5.sync_match_pct}`} unit="%" sub={`n=${s5.n_items} · 10% 이내 판정`} status="warn" />
         <Kpi label="이상 징후" value={`${anomalyCount}`} unit="건" sub="소모 3 · 재고 차이 3" status="warn" />
       </Grid>
+
+      <Panel title="2D 전술 개요도 (디지털 트윈)" meta="합성 · 노드 클릭 시 상세">
+        <TacticalMap />
+      </Panel>
 
       <Panel title="도메인 상태 · 검토 필요 목록" meta="상태는 모의 기준 텍스트 병기">
         <ul className="divide-y">
