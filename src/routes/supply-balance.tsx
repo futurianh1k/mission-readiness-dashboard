@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Bar, BarChart, CartesianGrid, Legend, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { axis, chartTooltip, DataTable, fmt, Grid, Kpi, Note, PageHeader, Panel } from "@/components/kit";
 import { data } from "@/lib/data";
+import { SupplyTwin } from "@/components/supply-twin";
 
 export const Route = createFileRoute("/supply-balance")({
   head: () => ({
@@ -31,6 +32,9 @@ function Page() {
         <Kpi label="지연 수송" value={`${s.delayed_shipments}`} unit="건" status="warn" sub="보고서 서술: 배차 지연 2 · 통제 구간 1" />
         <Kpi label="리드타임 예측 오차" value={`${s.leadtime_err_pct}`} unit="%" status="warn" />
       </Grid>
+      <Panel title="보급망 디지털 트윈 (2.5D)" meta="거점·보급선을 눌러 상세 확인">
+        <SupplyTwin />
+      </Panel>
       <Panel title="품목별 여단 순값" meta="단위 발 · +잉여 / −부족">
         <div className="h-72">
           <ResponsiveContainer>
