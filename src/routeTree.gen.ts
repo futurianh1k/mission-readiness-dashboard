@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AnomaliesRouteImport } from './routes/anomalies'
+import { Route as DataQualityRouteImport } from './routes/data-quality'
+import { Route as EdgeSyncRouteImport } from './routes/edge-sync'
+import { Route as FuelScenariosRouteImport } from './routes/fuel-scenarios'
+import { Route as MaintenanceRouteImport } from './routes/maintenance'
+import { Route as SupplyBalanceRouteImport } from './routes/supply-balance'
+import { Route as WaterDemandRouteImport } from './routes/water-demand'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AnomaliesRoute = AnomaliesRouteImport.update({
+  id: '/anomalies',
+  path: '/anomalies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DataQualityRoute = DataQualityRouteImport.update({
+  id: '/data-quality',
+  path: '/data-quality',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EdgeSyncRoute = EdgeSyncRouteImport.update({
+  id: '/edge-sync',
+  path: '/edge-sync',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FuelScenariosRoute = FuelScenariosRouteImport.update({
+  id: '/fuel-scenarios',
+  path: '/fuel-scenarios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MaintenanceRoute = MaintenanceRouteImport.update({
+  id: '/maintenance',
+  path: '/maintenance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupplyBalanceRoute = SupplyBalanceRouteImport.update({
+  id: '/supply-balance',
+  path: '/supply-balance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WaterDemandRoute = WaterDemandRouteImport.update({
+  id: '/water-demand',
+  path: '/water-demand',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/anomalies': typeof AnomaliesRoute
+  '/data-quality': typeof DataQualityRoute
+  '/edge-sync': typeof EdgeSyncRoute
+  '/fuel-scenarios': typeof FuelScenariosRoute
+  '/maintenance': typeof MaintenanceRoute
+  '/supply-balance': typeof SupplyBalanceRoute
+  '/water-demand': typeof WaterDemandRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/anomalies': typeof AnomaliesRoute
+  '/data-quality': typeof DataQualityRoute
+  '/edge-sync': typeof EdgeSyncRoute
+  '/fuel-scenarios': typeof FuelScenariosRoute
+  '/maintenance': typeof MaintenanceRoute
+  '/supply-balance': typeof SupplyBalanceRoute
+  '/water-demand': typeof WaterDemandRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/anomalies': typeof AnomaliesRoute
+  '/data-quality': typeof DataQualityRoute
+  '/edge-sync': typeof EdgeSyncRoute
+  '/fuel-scenarios': typeof FuelScenariosRoute
+  '/maintenance': typeof MaintenanceRoute
+  '/supply-balance': typeof SupplyBalanceRoute
+  '/water-demand': typeof WaterDemandRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/anomalies'
+    | '/data-quality'
+    | '/edge-sync'
+    | '/fuel-scenarios'
+    | '/maintenance'
+    | '/supply-balance'
+    | '/water-demand'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/anomalies'
+    | '/data-quality'
+    | '/edge-sync'
+    | '/fuel-scenarios'
+    | '/maintenance'
+    | '/supply-balance'
+    | '/water-demand'
+  id:
+    | '__root__'
+    | '/'
+    | '/anomalies'
+    | '/data-quality'
+    | '/edge-sync'
+    | '/fuel-scenarios'
+    | '/maintenance'
+    | '/supply-balance'
+    | '/water-demand'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AnomaliesRoute: typeof AnomaliesRoute
+  DataQualityRoute: typeof DataQualityRoute
+  EdgeSyncRoute: typeof EdgeSyncRoute
+  FuelScenariosRoute: typeof FuelScenariosRoute
+  MaintenanceRoute: typeof MaintenanceRoute
+  SupplyBalanceRoute: typeof SupplyBalanceRoute
+  WaterDemandRoute: typeof WaterDemandRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/anomalies': {
+      id: '/anomalies'
+      path: '/anomalies'
+      fullPath: '/anomalies'
+      preLoaderRoute: typeof AnomaliesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/data-quality': {
+      id: '/data-quality'
+      path: '/data-quality'
+      fullPath: '/data-quality'
+      preLoaderRoute: typeof DataQualityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/edge-sync': {
+      id: '/edge-sync'
+      path: '/edge-sync'
+      fullPath: '/edge-sync'
+      preLoaderRoute: typeof EdgeSyncRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fuel-scenarios': {
+      id: '/fuel-scenarios'
+      path: '/fuel-scenarios'
+      fullPath: '/fuel-scenarios'
+      preLoaderRoute: typeof FuelScenariosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/maintenance': {
+      id: '/maintenance'
+      path: '/maintenance'
+      fullPath: '/maintenance'
+      preLoaderRoute: typeof MaintenanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/supply-balance': {
+      id: '/supply-balance'
+      path: '/supply-balance'
+      fullPath: '/supply-balance'
+      preLoaderRoute: typeof SupplyBalanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/water-demand': {
+      id: '/water-demand'
+      path: '/water-demand'
+      fullPath: '/water-demand'
+      preLoaderRoute: typeof WaterDemandRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AnomaliesRoute: AnomaliesRoute,
+  DataQualityRoute: DataQualityRoute,
+  EdgeSyncRoute: EdgeSyncRoute,
+  FuelScenariosRoute: FuelScenariosRoute,
+  MaintenanceRoute: MaintenanceRoute,
+  SupplyBalanceRoute: SupplyBalanceRoute,
+  WaterDemandRoute: WaterDemandRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
