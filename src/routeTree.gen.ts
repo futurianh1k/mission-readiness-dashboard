@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AnomaliesRouteImport } from './routes/anomalies'
+import { Route as CrossScenarioRouteImport } from './routes/cross-scenario'
 import { Route as DataQualityRouteImport } from './routes/data-quality'
 import { Route as EdgeSyncRouteImport } from './routes/edge-sync'
 import { Route as FuelScenariosRouteImport } from './routes/fuel-scenarios'
@@ -26,6 +27,11 @@ const IndexRoute = IndexRouteImport.update({
 const AnomaliesRoute = AnomaliesRouteImport.update({
   id: '/anomalies',
   path: '/anomalies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CrossScenarioRoute = CrossScenarioRouteImport.update({
+  id: '/cross-scenario',
+  path: '/cross-scenario',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DataQualityRoute = DataQualityRouteImport.update({
@@ -62,6 +68,7 @@ const WaterDemandRoute = WaterDemandRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/anomalies': typeof AnomaliesRoute
+  '/cross-scenario': typeof CrossScenarioRoute
   '/data-quality': typeof DataQualityRoute
   '/edge-sync': typeof EdgeSyncRoute
   '/fuel-scenarios': typeof FuelScenariosRoute
@@ -72,6 +79,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/anomalies': typeof AnomaliesRoute
+  '/cross-scenario': typeof CrossScenarioRoute
   '/data-quality': typeof DataQualityRoute
   '/edge-sync': typeof EdgeSyncRoute
   '/fuel-scenarios': typeof FuelScenariosRoute
@@ -83,6 +91,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/anomalies': typeof AnomaliesRoute
+  '/cross-scenario': typeof CrossScenarioRoute
   '/data-quality': typeof DataQualityRoute
   '/edge-sync': typeof EdgeSyncRoute
   '/fuel-scenarios': typeof FuelScenariosRoute
@@ -95,6 +104,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/anomalies'
+    | '/cross-scenario'
     | '/data-quality'
     | '/edge-sync'
     | '/fuel-scenarios'
@@ -105,6 +115,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/anomalies'
+    | '/cross-scenario'
     | '/data-quality'
     | '/edge-sync'
     | '/fuel-scenarios'
@@ -115,6 +126,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/anomalies'
+    | '/cross-scenario'
     | '/data-quality'
     | '/edge-sync'
     | '/fuel-scenarios'
@@ -126,6 +138,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AnomaliesRoute: typeof AnomaliesRoute
+  CrossScenarioRoute: typeof CrossScenarioRoute
   DataQualityRoute: typeof DataQualityRoute
   EdgeSyncRoute: typeof EdgeSyncRoute
   FuelScenariosRoute: typeof FuelScenariosRoute
@@ -148,6 +161,13 @@ declare module '@tanstack/react-router' {
       path: '/anomalies'
       fullPath: '/anomalies'
       preLoaderRoute: typeof AnomaliesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cross-scenario': {
+      id: '/cross-scenario'
+      path: '/cross-scenario'
+      fullPath: '/cross-scenario'
+      preLoaderRoute: typeof CrossScenarioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/data-quality': {
@@ -198,6 +218,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AnomaliesRoute: AnomaliesRoute,
+  CrossScenarioRoute: CrossScenarioRoute,
   DataQualityRoute: DataQualityRoute,
   EdgeSyncRoute: EdgeSyncRoute,
   FuelScenariosRoute: FuelScenariosRoute,

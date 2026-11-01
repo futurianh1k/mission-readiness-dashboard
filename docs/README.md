@@ -7,5 +7,6 @@
 - [design-s4-fuel-simulation.md](design-s4-fuel-simulation.md) — S4 재고 비교·수불 계산·가정·입력 범위·검증 상세 명세
 - [design-s5-edge-sync.md](design-s5-edge-sync.md) — S5 가상 통신 상태·캐시·큐·동기화 비교 규칙과 검증 상세 명세
 - [design-ad-investigation.md](design-ad-investigation.md) — AD 객체 관계·원본 근거·세션 모의 검토 규칙과 한계
+- [design-xs-cascade.md](design-xs-cascade.md) — XS 7일 크로스 시나리오 모의 연쇄 계산·대리값·기준 비교·한계
 
 모든 화면은 합성 데이터 데모이며 실제 군수 현황이 아닙니다.
