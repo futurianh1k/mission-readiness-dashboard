@@ -10,6 +10,8 @@ export const Route = createFileRoute("/water-demand")({
       { name: "description", content: "P50/P90 급수 소요, WAPE·Bias·P90 커버리지 한계 지표 (합성 데이터)" },
       { property: "og:title", content: "S1 급수 수요 예측 | MIL-LOGIX AI 데모" },
       { property: "og:description", content: "합성 데이터 기반 급수 수요 예측 결과" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Page,

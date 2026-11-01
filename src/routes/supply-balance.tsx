@@ -11,6 +11,8 @@ export const Route = createFileRoute("/supply-balance")({
       { name: "description", content: "여단별 탄약 순잉여/부족과 OTIF·리드타임 오차 (합성 데이터)" },
       { property: "og:title", content: "S3 탄약 재분배·수송 | MIL-LOGIX AI 데모" },
       { property: "og:description", content: "합성 데이터 기반 재고 균형·수송 성과" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Page,

@@ -10,6 +10,8 @@ export const Route = createFileRoute("/maintenance")({
       { name: "description", content: "합성 장갑차 120대 위험등급·RUL·정비 일정 시뮬레이션" },
       { property: "og:title", content: "S2 장갑차 예측 정비 | MIL-LOGIX AI 데모" },
       { property: "og:description", content: "합성 데이터 기반 예측 정비 결과" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Page,

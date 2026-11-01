@@ -11,6 +11,8 @@ export const Route = createFileRoute("/anomalies")({
       { name: "description", content: "소모량 z-score 이상과 재고 불일치 항목 검토 (합성 데이터)" },
       { property: "og:title", content: "이상 탐지 검토 | MIL-LOGIX AI 데모" },
       { property: "og:description", content: "합성 데이터 기반 이상 탐지 결과" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Page,
