@@ -1,7 +1,7 @@
 import { Component, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Grid, Html, Lightformer, OrbitControls, useGLTF } from "@react-three/drei";
-import { Box3, Color, Mesh, MeshStandardMaterial, Vector3 } from "three";
+import { Box3, Color, Mesh, MeshStandardMaterial, SkinnedMesh, Vector3 } from "three";
 import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -45,6 +45,13 @@ function Tank({ vehicle, selected, onSelect, palette, onReady }: Props & { palet
   const { scene } = useGLTF(tankModel.url, false);
   const model = useMemo(() => {
     const root = clone(scene);
+    root.updateMatrixWorld(true);
+    root.traverse(node => {
+      if (node instanceof SkinnedMesh) {
+        node.skeleton.update();
+        node.computeBoundingBox();
+      }
+    });
     const box = new Box3().setFromObject(root);
     const size = box.getSize(new Vector3());
     const center = box.getCenter(new Vector3());
