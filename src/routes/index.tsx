@@ -52,10 +52,10 @@ function Index() {
         <div><p className="mb-1 font-mono text-[10px] text-primary">00 / COMMAND OVERVIEW</p><h1 className="text-2xl font-bold">종합 상황판</h1><p className="mt-1 text-xs text-muted-foreground">군수 지원 현황 · 모의 결과 및 검토 우선순위</p></div>
         <div className="flex items-center gap-3 text-[11px]"><span className="flex items-center gap-1.5 text-warning"><Shield className="h-3.5 w-3.5" />합성 데이터</span><span className="border-l pl-3 font-mono text-muted-foreground">{AS_OF}</span></div>
       </header>
-      <section className="grid grid-cols-2 border-y bg-card/50 sm:grid-cols-3 xl:grid-cols-6" aria-label="주요 군수 지표">
+      <section className="grid grid-cols-2 border-y bg-card/50 sm:grid-cols-3 lg:grid-cols-6" aria-label="주요 군수 지표">
         {metrics.map(m => <div key={m.label} className="kpi-strip-cell min-w-0 px-4 py-3"><p className="text-[11px] text-muted-foreground">{m.label}</p><p className={`mt-1 font-mono text-[26px] font-semibold leading-tight tabular-nums ${m.color}`}>{m.value}<span className="ml-1 text-xs font-normal text-muted-foreground">{m.unit}</span></p><div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px]"><span className={m.color}>{m.state}</span><span className="text-muted-foreground">{m.note}</span></div></div>)}
       </section>
-      <div className="grid min-w-0 gap-0 border lg:grid-cols-[minmax(0,1fr)_270px] xl:grid-cols-[minmax(0,1fr)_300px]">
+      <div className="grid min-w-0 gap-0 border lg:grid-cols-[minmax(0,1fr)_250px] xl:grid-cols-[minmax(0,1fr)_300px]">
         <TacticalMap selected={selected} onSelect={chooseNode} />
         <aside className="flex min-w-0 flex-col border-t bg-card/70 lg:border-l lg:border-t-0" aria-label="거점 상세 및 검토 경보">
           {node && <section className="border-b p-4" aria-live="polite" aria-label="선택한 거점 상세">
