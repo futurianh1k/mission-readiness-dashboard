@@ -42,16 +42,7 @@ export function simulateCascade(input: CascadeInputs) {
   }
   const informationWaitDays = Math.ceil(input.informationWaitHours / 24);
   const effectiveReceiptDay = input.receiptDay + input.receiptDelay + informationWaitDays;
-  // A single receipt within a seven-day horizon: later multiples cannot occur.
-  const fuel = simulateFuel({
-    initialStock: input.initialStock, dailyDemand: input.fuelDemand,
-    capacity: cascadeSource.fuelCapacity, days: 7,
-    replenishmentEnabled: input.receiptAmount > 0,
-    replenishmentEvery: effectiveReceiptDay,
-    replenishmentAmount: input.receiptAmount,
-  });
-  // simulateFuel schedules periodic receipts. Keep exactly one receipt here by
-  // evaluating individual days with the same inventory rules.
+  // Exactly one receipt; reuse S4 inventory rules separately for each day.
   let stock = input.initialStock;
   const fleetRatio = (cascadeSource.fleet - input.unavailableVehicles) / cascadeSource.fleet;
   const rows = cascadeSource.waterDemand.map((waterDemand, i) => {
