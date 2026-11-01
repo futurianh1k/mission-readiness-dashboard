@@ -9,6 +9,8 @@ export const Route = createFileRoute("/edge-sync")({
       { name: "description", content: "에지 노드 재연결 후 동기화 일치율·평균 편차 (합성 데이터)" },
       { property: "og:title", content: "S5 에지 단절·동기화 | MIL-LOGIX AI 데모" },
       { property: "og:description", content: "합성 데이터 기반 에지 동기화 결과" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Page,

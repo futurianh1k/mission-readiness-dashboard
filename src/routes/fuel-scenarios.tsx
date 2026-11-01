@@ -12,6 +12,8 @@ export const Route = createFileRoute("/fuel-scenarios")({
       { name: "description", content: "태세전환 3개 시나리오의 유류 누적 소요와 저장용량 초과분 (합성 데이터)" },
       { property: "og:title", content: "S4 유류 수급 What-if | MIL-LOGIX AI 데모" },
       { property: "og:description", content: "합성 데이터 기반 유류 What-if 시뮬레이션" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Page,

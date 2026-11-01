@@ -9,6 +9,8 @@ export const Route = createFileRoute("/data-quality")({
       { name: "description", content: "원본 파일, 검증 이슈, 자료 간 불일치 현황 (합성 데이터)" },
       { property: "og:title", content: "데이터 품질 | MIL-LOGIX AI 데모" },
       { property: "og:description", content: "합성 데이터 원본·검증 이슈" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Page,
