@@ -18,7 +18,7 @@ function sysState(v: Vehicle, flag: string | null): "bad" | "warn" | "ok" {
   if (!v.sensor_flags.includes(flag)) return "ok";
   return v.rul_days_est < 17 ? "bad" : "warn";
 }
-const color = { ok: "var(--success)", warn: "var(--warning)", bad: "var(--destructive)" };
+const color = { ok: "var(--chart-2)", warn: "var(--warning)", bad: "var(--destructive)" };
 const label = { ok: "정상", warn: "주의", bad: "점검 우선" };
 
 export function VehicleTwin() {
