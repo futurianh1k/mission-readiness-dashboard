@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Boxes, CheckCheck, Database, FileSearch, GitBranch, ListFilter, RotateCcw, Search, ShieldAlert, Workflow } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, Cell, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
@@ -15,6 +15,8 @@ import { cn } from "@/lib/utils";
 const icons = { source: Database, item: Boxes, evidence: FileSearch, review: Workflow };
 
 export function InvestigationWorkbench() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const [selectedId, setSelectedId] = useState(reviewCases[2]?.id ?? "AD-C1");
   const [objectId, setObjectId] = useState<ObjectKey>("evidence");
   const [query, setQuery] = useState("");
@@ -35,7 +37,7 @@ export function InvestigationWorkbench() {
   const completed = Object.values(reviewState.statuses).filter(s => s === "reviewed").length;
   function reset() { setReviewState(initialReviewState()); setNote(""); setAck(false); }
   return (
-    <div className="space-y-5" data-investigation-ready="true">
+    <div className="space-y-5" data-investigation-ready={ready}>
       <header className="flex flex-wrap items-start justify-between gap-3 border-b pb-4">
         <div>
           <p className="font-mono text-xs text-primary">AD / INVESTIGATION WORKSPACE</p>
