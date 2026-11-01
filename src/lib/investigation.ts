@@ -14,7 +14,7 @@ export function caseObjects(c: ReviewCase) {
     { id: "item" as const, type: "물자 객체", label: c.item, detail: "원본 품목명. 담당 부대·창고·차량 연결 정보는 원본에 없습니다." },
     { id: "evidence" as const, type: "탐지 근거", label: c.kind === "consumption" ? `z = ${c.value} · ${c.direction}` : `재고 차이 ${c.value > 0 ? "+" : ""}${c.value.toLocaleString("ko-KR")}`, detail: c.kind === "consumption" ? "원본 z-score. 탐지 기준 |z| ≥ 3. 원시 시계열과 원인 정보는 제공되지 않았습니다." : "원본 품목 단위의 차이. 장부−실물인지 실물−장부인지 정의되지 않았습니다." },
     { id: "review" as const, type: "모의 검토", label: c.id, detail: "검토 흐름을 위한 가상 객체. 관계선은 데이터 연결이며 인과관계나 운영 연결이 아닙니다." },
-  ];
+  ] as const;
 }
 export type ReviewEvent = { step: number; caseId: string; status: Exclude<CaseStatus, "new">; note: string };
 export type ReviewState = { statuses: Record<string, CaseStatus>; events: ReviewEvent[] };
