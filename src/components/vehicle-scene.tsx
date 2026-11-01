@@ -13,9 +13,9 @@ type Command = { action: "reset" | "in" | "out"; sequence: number };
 type Props = { vehicle: Vehicle; selected: SystemId; onSelect: (id: SystemId) => void };
 
 class ModelBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
-  state = { failed: false };
+  override state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
-  render() {
+  override render() {
     if (this.state.failed) return <Html center><p className="w-56 bg-background p-3 text-sm text-destructive">3D 모델을 불러오지 못했습니다. 페이지를 새로 열어 주세요.</p></Html>;
     return this.props.children;
   }
@@ -136,11 +136,12 @@ export default function VehicleScene(props: Props) {
           <Lightformer intensity={1.5} color={palette.fill} position={[-5, 2, 0]} rotation-y={Math.PI / 2} scale={[8, 3, 1]} />
         </Environment>
         <Grid position={[0, -0.03, 0]} args={[20, 20]} cellSize={0.5} sectionSize={2.5} cellColor={new Color(palette.grid)} sectionColor={new Color(palette.grid)} fadeDistance={18} fadeStrength={2} infiniteGrid />
-        <ModelBoundary><Suspense fallback={<Html center><span className="whitespace-nowrap text-sm text-muted-foreground">차량 모델 불러오는 중…</span></Html>}>
+        <ModelBoundary><Suspense fallback={null}>
           <Tank {...props} palette={palette} onReady={() => setReady(true)} />
         </Suspense></ModelBoundary>
         <CameraRig command={command} />
       </Canvas>}
+      {!ready && <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">차량 모델 불러오는 중…</div>}
       <div className="absolute left-3 top-3 pointer-events-none font-mono text-[10px] text-muted-foreground">3D / GENERIC TANK<br />외형 참조 · 특정 차종 아님</div>
       <div className="absolute right-3 top-3 flex gap-1">
         <Button size="icon" variant="outline" aria-label="3D 확대" title="확대" onClick={() => run("in")} disabled={!ready}><ZoomIn /></Button>
