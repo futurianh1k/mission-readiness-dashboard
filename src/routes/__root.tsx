@@ -10,7 +10,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import {
-  LayoutDashboard, Droplets, Wrench, Boxes, Fuel, RefreshCw, ScanSearch, Database, ShieldAlert,
+  LayoutDashboard, Droplets, Wrench, Boxes, Fuel, RefreshCw, ScanSearch, Database, ShieldAlert, Network,
 } from "lucide-react";
 
 import appCss from "../styles.css?url";
@@ -90,6 +90,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 const nav = [
   { to: "/", label: "종합 상황판", code: "00", Icon: LayoutDashboard },
+  { to: "/cross-scenario", label: "연쇄 파급효과", code: "XS", Icon: Network },
   { to: "/water-demand", label: "급수 수요 예측", code: "S1", Icon: Droplets },
   { to: "/maintenance", label: "장갑차 예측 정비", code: "S2", Icon: Wrench },
   { to: "/supply-balance", label: "탄약 재분배·수송", code: "S3", Icon: Boxes },
