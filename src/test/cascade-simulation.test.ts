@@ -8,6 +8,7 @@ describe("illustrative cross-scenario cascade", () => {
     const result = simulateCascade(cascadeDefaults);
     expect(result.totalWaterDemand).toBe(481099);
     expect(result.rows.map(r => r.waterDemand)).toEqual([67244, 61948, 73161, 70375, 67120, 73356, 67895]);
+    expect(result.rows.map(r => r.day)).toEqual([1, 2, 3, 4, 5, 6, 7]);
     expect(JSON.stringify(data)).toBe(original);
     expect(data.scenario3.otif_pct).toBe(75);
     expect(data.scenario5.sync_match_pct).toBe(80);
