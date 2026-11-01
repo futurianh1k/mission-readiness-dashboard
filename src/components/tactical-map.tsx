@@ -44,7 +44,7 @@ export function TacticalMap({ selected, onSelect }: { selected: string; onSelect
           {nodes.map(n => {
             const on = selected === n.id;
             return <g key={n.id} transform={`translate(${n.x},${n.y})`} className="map-node cursor-pointer" tabIndex={0} role="button" aria-label={`${n.label} 상세 보기`} aria-pressed={on} onClick={() => selectNode(n.id)} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectNode(n.id); } }}>
-              <title>{n.label} · {n.kind}</title>
+              <title>{`${n.label} · ${n.kind}`}</title>
               {on && <><rect x="-33" y="-33" width="66" height="66" rx="2" fill="var(--primary)" opacity="0.08" /><path d="M-34 -21V-34H-21M21 -34H34V-21M34 21V34H21M-21 34H-34V21" stroke="var(--primary)" strokeWidth="2" fill="none" /></>}
               <rect x="-22" y="-18" width="44" height="36" rx="2" fill="var(--background)" stroke={on ? "var(--primary)" : statusColor[n.status]} strokeWidth="2" />
               {n.id === "b1" || n.id === "b2" ? <path d="M-17 -13L17 13M17 -13L-17 13" stroke={statusColor[n.status]} strokeWidth="1.5" /> : n.id === "c2" ? <g stroke={statusColor[n.status]} fill="none"><circle r="8" /><path d="M-14 0H14M0 -13V13" /></g> : n.id === "water" ? <path d="M0 -11C-17 7 -8 12 0 12S17 7 0 -11Z" fill="none" stroke={statusColor[n.status]} strokeWidth="1.5" /> : <g stroke={statusColor[n.status]} fill="none"><path d="M-12 10V-6L0 -12L12 -6V10Z" /><path d="M-5 10V0H5V10M-12 -5H12" /></g>}
