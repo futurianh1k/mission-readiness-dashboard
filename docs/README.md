@@ -4,5 +4,6 @@
 - [conversation-log.md](conversation-log.md) — 대화 기록 요약
 - [design-s3-digital-twin.md](design-s3-digital-twin.md) — S3 2.5D 디지털 트윈 설계 결정
 - [design-s2-3d-viewer.md](design-s2-3d-viewer.md) — S2 3D 차량 정비 뷰 설계와 검증
+- [design-s4-fuel-simulation.md](design-s4-fuel-simulation.md) — S4 재고 비교·수불 계산·가정·입력 범위·검증 상세 명세
 
 모든 화면은 합성 데이터 데모이며 실제 군수 현황이 아닙니다.
