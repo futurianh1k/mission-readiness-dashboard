@@ -4,14 +4,15 @@ import { CartesianGrid, Legend, Line, LineChart, ReferenceLine, ResponsiveContai
 import { axis, chartTooltip, DataTable, fmt, Grid, Kpi, Note, PageHeader, Panel } from "@/components/kit";
 import { Slider } from "@/components/ui/slider";
 import { data, fuelOverflow } from "@/lib/data";
+import { FuelInventory } from "@/components/fuel-inventory";
 
 export const Route = createFileRoute("/fuel-scenarios")({
   head: () => ({
     meta: [
       { title: "S4 유류 수급 What-if | MIL-LOGIX AI 데모" },
-      { name: "description", content: "태세전환 3개 시나리오의 유류 누적 소요와 저장용량 초과분 (합성 데이터)" },
+      { name: "description", content: "합성 데이터 기반 유류 기준·가정 일별 재고 비교, 고갈·미충족 시점과 수불 워터폴 및 원본 누적 소요 탐색" },
       { property: "og:title", content: "S4 유류 수급 What-if | MIL-LOGIX AI 데모" },
-      { property: "og:description", content: "합성 데이터 기반 유류 What-if 시뮬레이션" },
+      { property: "og:description", content: "유류 일별 재고와 가상 보충 일정을 비교하는 What-if 데모. 고갈·미충족 시점, 수불 차트와 원본 한계를 확인합니다." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -37,7 +38,9 @@ function Page() {
 
   return (
     <div className="space-y-6">
-      <PageHeader code="S4 / FUEL WHAT-IF" title="태세전환기 유류 수급 What-if" desc="경계 수준별 일 소요와 누적 소요를 저장용량과 비교합니다. 단순 용량 비교이며 보급 주기·수송·안전 제약은 모델링하지 않습니다." />
+      <PageHeader code="S4 / FUEL WHAT-IF" title="태세전환기 유류 수급 What-if" desc="합성 데이터의 소요를 바탕으로 기준·가정 일별 재고를 비교합니다. 재고·보충 일정은 가상 입력이며 원본 누적값과 별도로 표시합니다." />
+      <FuelInventory />
+      <h2 className="border-t pt-5 text-lg font-semibold">원본 분석 · 누적 소요와 저장용량</h2>
       <Grid cols={3}>
         {names.map((n, i) => (
           <Kpi key={n} label={n} value={fmt(s.daily_by_scenario[n])} unit="L/일" sub={`30일 초과분 ${fmt(s["30d_overflow_L"][n])}L`} status={i === 0 ? "warn" : "bad"} />
