@@ -74,6 +74,15 @@
   --map-terrain: oklch(0.22 0.018 150);
   --map-water: oklch(0.26 0.033 210);
   --map-road: oklch(0.3 0.008 150);
+  /* sRGB tokens shared with the WebGL viewer (Three does not parse oklch). */
+  --vehicle-background: #182323;
+  --vehicle-grid: #3b5050;
+  --vehicle-ink: #e7eee8;
+  --vehicle-fill: #b7d5db;
+  --vehicle-ok: #66bba0;
+  --vehicle-warn: #eeb556;
+  --vehicle-bad: #ed745e;
+  --vehicle-selected: #d9e989;
 }
 
 .tactical-canvas { background: var(--map-background); }
