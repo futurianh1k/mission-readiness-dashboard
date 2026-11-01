@@ -36,7 +36,7 @@ function Result({ title, result }: { title: string; result: ReturnType<typeof si
 
 export function FuelInventory() {
   const [input, setInput] = useState<FuelInputs>(defaults);
-  const [drafts, setDrafts] = useState<Partial<Record<keyof typeof fuelLimits, string>>>({});
+  const [drafts, setDrafts] = useState<Partial<Record<keyof typeof fuelLimits, string | undefined>>>({});
   const [day, setDay] = useState(1);
   const [showTable, setShowTable] = useState(false);
   const selectedDay = Math.min(day, input.days);
