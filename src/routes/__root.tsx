@@ -108,9 +108,9 @@ function RootComponent() {
         합성 데이터 데모 — 실제 군수 현황이 아닙니다. 모든 수치·식별자는 모의 결과이며, 권고는 실행 명령이 아닙니다.
       </div>
       <div className="flex min-h-[calc(100vh-30px)] flex-col md:flex-row">
-        <aside className="border-b bg-card/80 md:sticky md:top-[30px] md:h-[calc(100vh-30px)] md:w-60 md:shrink-0 md:border-b-0 md:border-r">
+        <aside className="border-b bg-card/80 md:sticky md:top-[30px] md:h-[calc(100vh-30px)] md:w-52 md:shrink-0 md:border-b-0 md:border-r xl:w-60">
           <div className="border-b px-4 py-4">
-            <p className="font-mono text-lg font-bold tracking-tight text-primary">MIL-LOGIX AI</p>
+            <p className="font-mono text-lg font-bold text-primary">MIL-LOGIX AI</p>
             <p className="text-[11px] text-muted-foreground">의사결정 지원 · DEMO v1.0</p>
           </div>
           <nav className="flex gap-1 overflow-x-auto p-2 md:flex-col">
@@ -132,7 +132,7 @@ function RootComponent() {
             기준일 {AS_OF}<br />데이터: SYNTHETIC<br />읽기 전용 · 상태 변경 없음
           </div>
         </aside>
-        <main className="min-w-0 flex-1 p-4 md:p-8">
+        <main className="min-w-0 flex-1 p-4 md:p-5 xl:p-7">
           <Outlet />
           <footer className="mt-10 border-t pt-4 text-xs text-muted-foreground">
             본 화면은 합성 데이터 기반 데모입니다. 실제 부대·장비·재고·운용 상태를 나타내지 않으며, 작전 배치·실시간 이동 경로를 다루지 않습니다.
