@@ -8,9 +8,9 @@ export const Route = createFileRoute("/maintenance")({
   head: () => ({
     meta: [
       { title: "S2 장갑차 예측 정비 | MIL-LOGIX AI 데모" },
-      { name: "description", content: "합성 장갑차 120대 위험등급·RUL·정비 일정 시뮬레이션" },
+      { name: "description", content: "합성 장갑차 120대 위험등급·RUL·정비 일정과 공개 전차 모델 기반 3D 계통 검토" },
       { property: "og:title", content: "S2 장갑차 예측 정비 | MIL-LOGIX AI 데모" },
-      { property: "og:description", content: "합성 데이터 기반 예측 정비 결과" },
+      { property: "og:description", content: "합성 차량 지표와 3D 전차 외형·가상 계통 위치를 연결한 예측 정비 검토 데모" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -36,7 +36,7 @@ function Page() {
         <Kpi label="일괄 정비 완료" value={`D+${s.batch_completion_day}`} sub={`훈련 시작 D+${s.training_starts_D}`} status="ok" />
         <Kpi label="정비 전 가용 / 필요" value={`${s.available_before_maint}/${s.required_vehicles}`} unit="대" sub={s.readiness_ok ? "필요 대수 충족(모의)" : "부족"} status="ok" />
       </Grid>
-      <Panel title="2D 부위별 정비 상태도 (디지털 트윈)" meta="위험 상위 10대 · 합성 · 가상 도식">
+      <Panel title="3D 차량 정비 검토 (디지털 트윈 데모)" meta="합성 · 공통 외형 모델">
         <VehicleTwin />
       </Panel>
       <Grid cols={2}>
