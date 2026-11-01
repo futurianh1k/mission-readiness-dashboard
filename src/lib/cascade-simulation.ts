@@ -61,7 +61,7 @@ export function simulateCascade(input: CascadeInputs) {
     const transportRatio = fleetRatio * fuelFactor;
     const waterCapacity = cascadeSource.waterCapacity * transportRatio;
     const waterDelivered = Math.min(waterDemand, waterCapacity);
-    return { ...fuelDay, fuelRatio, fleetRatio, transportRatio, waterDemand,
+    return { ...fuelDay, day, fuelRatio, fleetRatio, transportRatio, waterDemand,
       waterCapacity, waterDelivered, waterUnmet: waterDemand - waterDelivered };
   });
   return {
