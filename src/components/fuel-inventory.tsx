@@ -96,7 +96,7 @@ export function FuelInventory() {
               <CartesianGrid stroke="var(--border)" vertical={false} />
               <XAxis dataKey="label" {...axis} interval={0} fontSize={10} />
               <YAxis {...axis} width={55} tickFormatter={value => `${value / 1000}k`} />
-              <Tooltip {...chartTooltip} filterNull formatter={(value: number, name: string) => name === "offset" ? null : [`${fmt(value)} L`, "수불량 (절댓값)"]} />
+              <Tooltip {...chartTooltip} cursor={false} filterNull formatter={(value: number, name: string) => name === "offset" ? null : [`${fmt(value)} L`, "수불량 (절댓값)"]} />
               <Bar dataKey="offset" stackId="stock" fill="none" tooltipType="none" isAnimationActive={false} />
               <Bar dataKey="amount" stackId="stock" isAnimationActive={false}>{waterfall.map(row => <Cell key={row.label} fill={row.color} />)}</Bar>
             </BarChart></ResponsiveContainer>
