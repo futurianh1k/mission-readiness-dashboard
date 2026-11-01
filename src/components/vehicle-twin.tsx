@@ -23,7 +23,7 @@ const label = { ok: "정상", warn: "주의", bad: "점검 우선" };
 
 export function VehicleTwin() {
   const list = data.scenario2.top10_vehicles;
-  const [vid, setVid] = useState(list[0].vehicle_no);
+  const [vid, setVid] = useState(list[0]?.vehicle_no ?? "");
   const [sid, setSid] = useState<SysId>("powertrain");
   const v = list.find((x) => x.vehicle_no === vid)!;
   const sys = SYSTEMS.find((s) => s.id === sid)!;
