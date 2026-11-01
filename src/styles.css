@@ -86,6 +86,18 @@
 }
 
 .tactical-canvas { background: var(--map-background); }
+.investigation-layout { display: grid; grid-template-columns: minmax(0, 1fr); }
+.investigation-graph {
+  background-color: var(--map-background);
+  background-image: radial-gradient(var(--map-grid) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+@media (min-width: 1024px) {
+  .investigation-layout { grid-template-columns: 210px minmax(230px, 1fr) 250px; }
+}
+@media (min-width: 1440px) {
+  .investigation-layout { grid-template-columns: 240px minmax(0, 1fr) 290px; }
+}
 .map-node:focus { outline: none; }
 .map-node:focus-visible > rect { stroke: var(--primary); stroke-width: 3; }
 .kpi-strip-cell { border-right: 1px solid var(--border); }
