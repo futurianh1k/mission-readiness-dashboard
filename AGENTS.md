@@ -15,3 +15,4 @@
 - Lazy-load the maintenance WebGL scene behind ClientOnly while preserving the page's SSR; use demand rendering, cloned GLB materials, and CSS-defined sRGB tokens to keep rendering isolated and economical.
 - Store downloaded 3D media through Lovable Assets and keep source/license records alongside model pointers; generic model regions are illustrative rather than manufacturer geometry.
 - Keep fuel inventory rules in a browser-safe pure module shared by the What-if view and tests; separate hypothetical stock/receipts from immutable source demand and cumulative-capacity comparisons to avoid presenting assumptions as measured data.
+- Keep edge-network simulation in a browser-safe pure reducer shared with tests; preserve original aggregates separately, deduplicate synthetic snapshot queues, and retain comparison conflicts without performing transport or operational writes.

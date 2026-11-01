@@ -1,14 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Grid, Kpi, Note, PageHeader, Panel } from "@/components/kit";
 import { data } from "@/lib/data";
+import { EdgeTwin } from "@/components/edge-twin";
 
 export const Route = createFileRoute("/edge-sync")({
   head: () => ({
     meta: [
       { title: "S5 에지 단절·동기화 | MIL-LOGIX AI 데모" },
-      { name: "description", content: "에지 노드 재연결 후 동기화 일치율·평균 편차 (합성 데이터)" },
+      { name: "description", content: "가상 에지 통신 단절·캐시 경고·재연결 비교와 원본 동기화 집계를 검토하는 합성 데이터 데모" },
       { property: "og:title", content: "S5 에지 단절·동기화 | MIL-LOGIX AI 데모" },
-      { property: "og:description", content: "합성 데이터 기반 에지 동기화 결과" },
+      { property: "og:description", content: "가상 노드 연결망·미처리 큐·72시간 캐시 경고·동기화 비교와 원본 집계 보존" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -23,6 +24,8 @@ function Page() {
   return (
     <div className="space-y-6">
       <PageHeader code="S5 / EDGE SYNC" title="에지 단절 및 동기화" desc="통신 단절 기간 동안 에지 노드의 로컬 추정과 재연결 후 중앙 기록의 차이를 요약합니다." />
+      <EdgeTwin />
+      <div className="border-t pt-5"><h2 className="text-lg font-semibold">원본 분석 · 동기화 집계</h2><p className="mt-1 text-xs text-muted-foreground">아래 수치는 모의 조작과 무관한 원본 JSON 집계입니다.</p></div>
       <Grid cols={3}>
         <Kpi label="동기화 대상" value={`${s.n_items}`} unit="건" />
         <Kpi label="일치율" value={`${s.sync_match_pct}`} unit="%" status="warn" sub={`${matched}/${s.n_items}건 · 편차 10% 이내 판정`} />
@@ -46,7 +49,7 @@ function Page() {
             <li>· 불일치 항목은 재연결 후 수동 검토 우선</li>
           </ul>
         </Panel>
-        <Note title="표시 범위 제한">JSON에 개별 10건과 캐시 시각이 없어 산점도나 항목별 stale 상태는 구성하지 않았습니다.</Note>
+         <Note title="표시 범위 제한">JSON에 개별 10건과 캐시 시각이 없습니다. 상단 노드·비교 레코드·캐시 나이·큐는 새로 구성한 데모 가정이며 원본 개별 기록이 아닙니다.</Note>
       </Grid>
     </div>
   );
