@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { axis, chartTooltip, DataTable, fmt, Note, StatusTag } from "@/components/kit";
@@ -35,6 +35,8 @@ function Result({ title, result }: { title: string; result: ReturnType<typeof si
 }
 
 export function FuelInventory() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const [input, setInput] = useState<FuelInputs>(defaults);
   const [drafts, setDrafts] = useState<Partial<Record<keyof typeof fuelLimits, string | undefined>>>({});
   const [day, setDay] = useState(1);
@@ -64,7 +66,7 @@ export function FuelInventory() {
     { label: "일말 재고", offset: 0, amount: selected.closing, color: "var(--primary)" },
   ] : [];
 
-  return <section className="space-y-5" aria-label="유류 재고 비교">
+  return <section className="space-y-5" aria-label="유류 재고 비교" data-ready={ready}>
     <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-3">
       <div><p className="font-mono text-xs text-primary">S4 / INVENTORY SANDBOX</p><h2 className="mt-1 text-lg font-semibold">일별 재고 · 기준 / 가정 비교</h2></div>
       <Button variant="outline" size="sm" onClick={() => { setInput(defaults); setDrafts({}); setDay(1); }}><RotateCcw />가정 초기화</Button>
