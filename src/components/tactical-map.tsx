@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Boxes, Radio, RotateCcw, Minus, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { nodes, links, statusColor } from "@/lib/overview";
@@ -6,10 +6,12 @@ import { nodes, links, statusColor } from "@/lib/overview";
 export function TacticalMap({ selected, onSelect }: { selected: string; onSelect: (id: string) => void }) {
   const [layer, setLayer] = useState<"supply" | "data">("supply");
   const [zoom, setZoom] = useState(1);
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const visibleLinks = links.filter(([a]) => layer === "data" ? a === "c2" : a !== "c2");
   const selectNode = (id: string) => { onSelect(id); };
   return (
-    <section className="tactical-canvas flex min-w-0 flex-col" aria-label="전술 보급망">
+    <section className="tactical-canvas flex min-w-0 flex-col" aria-label="전술 보급망" data-ready={ready}>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3">
         <div className="flex items-center gap-2"><span className="h-1.5 w-1.5 bg-primary" /><h2 className="text-sm font-semibold">전술 보급망</h2><span className="font-mono text-[10px] text-muted-foreground">2D / SYNTHETIC</span></div>
         <div className="flex gap-1" aria-label="지도 표시 계층">
