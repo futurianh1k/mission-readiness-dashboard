@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { axis, chartTooltip, DataTable, Grid, Kpi, Note, PageHeader, Panel, StatusTag } from "@/components/kit";
 import { data } from "@/lib/data";
+import { VehicleTwin } from "@/components/vehicle-twin";
 
 export const Route = createFileRoute("/maintenance")({
   head: () => ({
@@ -35,6 +36,9 @@ function Page() {
         <Kpi label="일괄 정비 완료" value={`D+${s.batch_completion_day}`} sub={`훈련 시작 D+${s.training_starts_D}`} status="ok" />
         <Kpi label="정비 전 가용 / 필요" value={`${s.available_before_maint}/${s.required_vehicles}`} unit="대" sub={s.readiness_ok ? "필요 대수 충족(모의)" : "부족"} status="ok" />
       </Grid>
+      <Panel title="2D 부위별 정비 상태도 (디지털 트윈)" meta="위험 상위 10대 · 합성 · 가상 도식">
+        <VehicleTwin />
+      </Panel>
       <Grid cols={2}>
         <Panel title="위험 등급 분포" meta="n=120 · 합성">
           <div className="h-60">
