@@ -1,7 +1,7 @@
 import type { data } from "@/lib/data";
 
 export type Vehicle = (typeof data.scenario2.top10_vehicles)[number];
-export type SystemId = "powertrain" | "engine" | "suspension" | "hull";
+export type SystemId = "powertrain" | "engine" | "suspension" | "hull" | "armament";
 export type SystemState = "ok" | "warn" | "bad";
 
 // Synthetic review mapping, not a manufacturer's component or sensor model.

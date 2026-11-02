@@ -92,7 +92,7 @@ const nav = [
   { to: "/", label: "종합 상황판", code: "00", Icon: LayoutDashboard },
   { to: "/cross-scenario", label: "연쇄 파급효과", code: "XS", Icon: Network },
   { to: "/water-demand", label: "급수 수요 예측", code: "S1", Icon: Droplets },
-  { to: "/maintenance", label: "장갑차 예측 정비", code: "S2", Icon: Wrench },
+  { to: "/maintenance", label: "육군 다차종 정비", code: "S2", Icon: Wrench },
   { to: "/supply-balance", label: "탄약 재분배·수송", code: "S3", Icon: Boxes },
   { to: "/fuel-scenarios", label: "유류 수급 What-if", code: "S4", Icon: Fuel },
   { to: "/edge-sync", label: "에지 단절·동기화", code: "S5", Icon: RefreshCw },
