@@ -1,30 +1,40 @@
 import { lazy, Suspense, useState } from "react";
 import { ClientOnly } from "@tanstack/react-router";
-import { Box, Cog, Activity, Shield, Wrench } from "lucide-react";
+import { Box, Cog, Activity, Shield, Wrench, Crosshair } from "lucide-react";
 import { Note, StatusTag } from "@/components/kit";
 import { Button } from "@/components/ui/button";
 import { data } from "@/lib/data";
-import { vehicleSystems, systemState, systemStateLabel, type SystemId } from "@/lib/vehicle-systems";
+import { systemState, systemStateLabel, type SystemId } from "@/lib/vehicle-systems";
+import { equipmentProfiles, getEquipmentProfile, selectEquipment, type EquipmentId } from "@/lib/army-equipment";
 
 const VehicleScene = lazy(() => import("@/components/vehicle-scene"));
-const icons = { engine: Activity, powertrain: Cog, suspension: Wrench, hull: Shield };
+const icons = { engine: Activity, powertrain: Cog, suspension: Wrench, hull: Shield, armament: Crosshair };
 const stateClasses = { ok: "text-ok", warn: "text-warning", bad: "text-destructive" };
 const Loading = () => <div className="flex h-[360px] items-center justify-center bg-background text-sm text-muted-foreground xl:h-[420px]">3D 차량 준비 중…</div>;
 
 export function VehicleTwin() {
-  const list = data.scenario2.top10_vehicles;
+  const [equipmentId, setEquipmentId] = useState<EquipmentId>("source");
+  const profile = getEquipmentProfile(equipmentId);
+  const list = profile.vehicles;
   const [vid, setVid] = useState(list[0]?.vehicle_no ?? "");
   const [sid, setSid] = useState<SystemId>("powertrain");
   const vehicle = list.find(x => x.vehicle_no === vid);
-  const system = vehicleSystems.find(x => x.id === sid);
+  const system = profile.systems.find(x => x.id === sid);
   if (!vehicle || !system) return <p>표시할 차량이 없습니다.</p>;
   const state = systemState(vehicle, system.flag);
 
   return (
     <div className="space-y-4">
+      <div className="flex flex-wrap gap-2 border-b pb-4" role="group" aria-label="육군 장비군 선택">
+        {equipmentProfiles.map(item => <Button key={item.id} variant={equipmentId === item.id ? "secondary" : "outline"} aria-pressed={equipmentId === item.id} onClick={() => {
+          const next = selectEquipment(item.id); setEquipmentId(item.id); setVid(next.vehicleId); setSid(next.systemId);
+        }} className="h-auto flex-col items-start gap-1 py-2"><span>{item.name}</span><span className="text-[10px] text-muted-foreground">{item.category} · {item.provenance === "source" ? "원본" : "확장 합성 예시"}</span></Button>)}
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold">{profile.name} · 정비 검토</h3><p className="text-xs text-muted-foreground">{profile.focus}</p></div>
+      {profile.provenance === "illustrative" && <Note title="확장 합성 예시 · 원본 차량과 별도">장비군별 3대의 수치·식별자·센서와 연결 규칙은 임의 작성했습니다. 실제 K2·K808·K9 성능이나 정비 기준이 아닙니다. RUL(h)은 예시 일수 × 8h이며, 기존 120대 분석에 합산하지 않습니다.</Note>}
       <div className="grid min-w-0 gap-4 xl:grid-cols-[140px_minmax(0,1fr)_240px]">
         <div className="min-w-0">
-          <div className="mb-2 flex items-center gap-2 text-xs text-muted-foreground"><Box className="size-3.5" />위험 상위 10대</div>
+          <div className="mb-2 flex items-center gap-2 text-xs text-muted-foreground"><Box className="size-3.5" />{profile.provenance === "source" ? "위험 상위 10대" : "합성 장비 3대"}</div>
           <div className="flex gap-1 overflow-x-auto pb-1 xl:flex-col" role="group" aria-label="차량 선택">
             {list.map(x => (
               <Button key={x.vehicle_no} variant={x.vehicle_no === vid ? "secondary" : "ghost"} size="sm" aria-pressed={x.vehicle_no === vid} aria-label={`차량 ${x.vehicle_no}`} onClick={() => setVid(x.vehicle_no)} className="shrink-0 justify-between gap-3 font-mono">
@@ -34,9 +44,9 @@ export function VehicleTwin() {
           </div>
         </div>
         <div className="min-w-0">
-          <ClientOnly fallback={<Loading />}><Suspense fallback={<Loading />}><VehicleScene vehicle={vehicle} selected={sid} onSelect={setSid} /></Suspense></ClientOnly>
+          <ClientOnly fallback={<Loading />}><Suspense fallback={<Loading />}><VehicleScene key={equipmentId} profile={profile} vehicle={vehicle} selected={sid} onSelect={setSid} /></Suspense></ClientOnly>
           <div className="grid grid-cols-2 gap-1 border-t pt-2 sm:grid-cols-4" role="group" aria-label="계통 선택">
-            {vehicleSystems.map(item => {
+            {profile.systems.map(item => {
               const Icon = icons[item.id];
               const value = systemState(vehicle, item.flag);
               return <Button key={item.id} size="sm" variant={item.id === sid ? "secondary" : "ghost"} aria-pressed={item.id === sid} onClick={() => setSid(item.id)} className="h-auto min-h-10 flex-col gap-1 whitespace-normal px-1 py-2 text-[11px]">
@@ -65,7 +75,7 @@ export function VehicleTwin() {
         </div>
       </div>
       <Note title="합성 데이터 · 외형과 계통 연결은 예시입니다">
-        공개 전차 모델을 모든 합성 차량에 공통 표시합니다. 실제 장갑차 형상이나 특정 차종이 아닙니다. 엔진·변속 표시는 내부 형상이 없는 가상 위치이며, 센서→계통 연결은 데모 가정입니다. RUL은 차량 전체 추정값으로 부위별 수명이 아닙니다. 경고 없음은 정상 판정을 의미하지 않습니다.
+        원본 표본은 공개 일반 전차 모델, 확장 장비군은 차종 특성을 구분한 개념 3D 형상입니다. 제조사 형상·내부 부품·정밀 CAD가 아닙니다. K808 제동 선택 표시는 상부 가상 영역이며 실제 부품 위치가 아닙니다. 센서→계통 연결과 17일 기준은 데모 가정입니다. RUL은 차량 전체 값으로 부위별 수명이 아닙니다. 경고 없음은 정상 판정을 의미하지 않습니다.
       </Note>
     </div>
   );

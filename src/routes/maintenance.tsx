@@ -7,10 +7,10 @@ import { VehicleTwin } from "@/components/vehicle-twin";
 export const Route = createFileRoute("/maintenance")({
   head: () => ({
     meta: [
-      { title: "S2 장갑차 예측 정비 | MIL-LOGIX AI 데모" },
-      { name: "description", content: "합성 장갑차 120대 위험등급·RUL·정비 일정과 공개 전차 모델 기반 3D 계통 검토" },
-      { property: "og:title", content: "S2 장갑차 예측 정비 | MIL-LOGIX AI 데모" },
-      { property: "og:description", content: "합성 차량 지표와 3D 전차 외형·가상 계통 위치를 연결한 예측 정비 검토 데모" },
+      { title: "S2 육군 다차종 정비 | MIL-LOGIX AI 데모" },
+      { name: "description", content: "원본 장갑차 120대 분석과 별도 K2·K808·K9 합성 예시의 3D 장비군 정비 검토" },
+      { property: "og:title", content: "S2 육군 다차종 정비 | MIL-LOGIX AI 데모" },
+      { property: "og:description", content: "전차·차륜장갑차·자주포 장비군별 개념 형상과 센서 계통 연결을 탐색하는 합성 데모" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -29,16 +29,15 @@ function Page() {
   ];
   return (
     <div className="space-y-6">
-      <PageHeader code="S2 / PREDICTIVE MAINTENANCE" title="장갑차 예측 정비" desc="합성 120대 표본의 위험 점수와 잔여수명(RUL) 추정입니다. 위험 순위는 정비 규정과 전문가 판단을 대체하지 않습니다." />
+      <PageHeader code="S2 / ARMY MULTI-PLATFORM MRO" title="육군 다차종 정비" desc="원본 장갑차 분석과 K2·K808·K9 확장 합성 예시를 분리해 검토합니다. 실제 정비 규정·장비 진단을 대체하지 않습니다." />
+      <Panel title="장비군별 3D 정비 검토" meta="육군 · 원본 / 확장 예시 분리"><VehicleTwin /></Panel>
+      <h2 className="border-t pt-5 text-base font-semibold">원본 분석 · 차종 미제공 장갑차 120대</h2>
       <Grid>
         <Kpi label="B등급 (높음)" value={`${s.n_grade_B}`} unit="대" sub="A등급 0대" status="warn" />
         <Kpi label="사전 탐지" value={`${s.sim_detected}/${s.sim_breakdowns}`} unit="건" sub="n=5 모의 표본 — 일반화 불가" status="info" />
         <Kpi label="일괄 정비 완료" value={`D+${s.batch_completion_day}`} sub={`훈련 시작 D+${s.training_starts_D}`} status="ok" />
         <Kpi label="정비 전 가용 / 필요" value={`${s.available_before_maint}/${s.required_vehicles}`} unit="대" sub={s.readiness_ok ? "필요 대수 충족(모의)" : "부족"} status="ok" />
       </Grid>
-      <Panel title="3D 차량 정비 검토 (디지털 트윈 데모)" meta="합성 · 공통 외형 모델">
-        <VehicleTwin />
-      </Panel>
       <Grid cols={2}>
         <Panel title="위험 등급 분포" meta="n=120 · 합성">
           <div className="h-60">
