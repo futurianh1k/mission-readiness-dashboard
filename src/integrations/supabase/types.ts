@@ -14,13 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      maintenance_ai_guard: {
+        Row: {
+          blocked_message: string | null
+          blocked_status: number | null
+          blocked_type: string | null
+          feature: string
+          last_request_at: string | null
+        }
+        Insert: {
+          blocked_message?: string | null
+          blocked_status?: number | null
+          blocked_type?: string | null
+          feature: string
+          last_request_at?: string | null
+        }
+        Update: {
+          blocked_message?: string | null
+          blocked_status?: number | null
+          blocked_type?: string | null
+          feature?: string
+          last_request_at?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      reserve_maintenance_ai_request: { Args: never; Returns: Json }
     }
     Enums: {
       [_ in never]: never
