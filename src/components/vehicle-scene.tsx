@@ -10,7 +10,7 @@ import { systemState, type SystemId, type Vehicle } from "@/lib/vehicle-systems"
 import type { EquipmentProfile } from "@/lib/army-equipment";
 import { ArmyVehicleModel } from "@/components/army-vehicle-model";
 
-type Palette = Record<"background" | "grid" | "ink" | "fill" | "ok" | "warn" | "bad" | "selected", string>;
+type Palette = Record<"background" | "grid" | "ink" | "fill" | "body" | "rubber" | "steel" | "ok" | "warn" | "bad" | "selected", string>;
 type Command = { action: "reset" | "in" | "out"; sequence: number };
 type Props = { vehicle: Vehicle; selected: SystemId; onSelect: (id: SystemId) => void; profile: EquipmentProfile };
 
@@ -104,16 +104,6 @@ function Tank({ vehicle, selected, onSelect, palette, onReady }: Props & { palet
         event.stopPropagation();
         onSelect(/trackmesh/i.test(event.object.name + (event.object.parent?.name ?? "")) ? "suspension" : "hull");
       }} />
-      <Html position={[-1.2, 1.6, -0.45]} center zIndexRange={[10, 0]}>
-        <Button size="sm" variant={selected === "engine" ? "default" : "outline"} onClick={() => onSelect("engine")} aria-pressed={selected === "engine"} title="엔진·냉각 계통 — 내부 형상 없음, 가상 위치">
-          엔진 <span className="font-mono text-[9px]">가상</span>
-        </Button>
-      </Html>
-      <Html position={[1.2, 0.65, 0.65]} center zIndexRange={[10, 0]}>
-        <Button size="sm" variant={selected === "powertrain" ? "default" : "outline"} onClick={() => onSelect("powertrain")} aria-pressed={selected === "powertrain"} title="변속·구동 계통 — 내부 형상 없음, 가상 위치">
-          변속 <span className="font-mono text-[9px]">가상</span>
-        </Button>
-      </Html>
     </group>
   );
 }
@@ -130,7 +120,7 @@ export default function VehicleScene(props: Props) {
     context.getExtension("WEBGL_lose_context")?.loseContext();
     const styles = getComputedStyle(document.documentElement);
     const token = (name: string) => styles.getPropertyValue(`--vehicle-${name}`).trim();
-    setPalette({ background: token("background"), grid: token("grid"), ink: token("ink"), fill: token("fill"), ok: token("ok"), warn: token("warn"), bad: token("bad"), selected: token("selected") });
+    setPalette({ background: token("background"), grid: token("grid"), ink: token("ink"), fill: token("fill"), body: token("body"), rubber: token("rubber"), steel: token("steel"), ok: token("ok"), warn: token("warn"), bad: token("bad"), selected: token("selected") });
   }, []);
   if (!available) return <div className="flex h-[360px] items-center justify-center bg-background p-6 text-sm text-muted-foreground">이 브라우저에서는 3D 표시를 사용할 수 없습니다. 차량·계통별 지표는 아래에서 확인할 수 있습니다.</div>;
   const run = (action: Command["action"]) => setCommand(previous => ({ action, sequence: previous.sequence + 1 }));
@@ -150,6 +140,10 @@ export default function VehicleScene(props: Props) {
         </Suspense></ModelBoundary>
         <CameraRig command={command} />
       </Canvas>}
+      {props.profile.id === "source" && ready && <div className="absolute bottom-10 left-3 flex gap-2">
+        <Button size="sm" variant={props.selected === "engine" ? "default" : "outline"} onClick={() => props.onSelect("engine")} title="엔진·냉각 계통 — 가상 위치">엔진 · 가상</Button>
+        <Button size="sm" variant={props.selected === "powertrain" ? "default" : "outline"} onClick={() => props.onSelect("powertrain")} title="변속·구동 계통 — 가상 위치">변속 · 가상</Button>
+      </div>}
       {!ready && <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">차량 모델 불러오는 중…</div>}
       <div className="absolute left-3 top-3 pointer-events-none font-mono text-[10px] text-muted-foreground">3D / {props.profile.id === "source" ? "GENERIC TANK" : props.profile.id.toUpperCase()}<br />{props.profile.id === "source" ? "외형 참조 · 특정 차종 아님" : "장비군 개념 형상 · 정밀 CAD 아님"}</div>
       <div className="absolute right-3 top-3 flex gap-1">

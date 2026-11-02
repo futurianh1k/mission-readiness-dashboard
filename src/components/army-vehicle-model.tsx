@@ -6,7 +6,7 @@ import type { EquipmentProfile } from "@/lib/army-equipment";
 type Props = {
   profile: EquipmentProfile; vehicle: Vehicle; selected: SystemId;
   onSelect: (id: SystemId) => void; onReady: () => void;
-  palette: Record<"ink" | "fill" | "ok" | "warn" | "bad" | "selected", string>;
+  palette: Record<"body" | "rubber" | "steel" | "ok" | "warn" | "bad" | "selected", string>;
 };
 
 // Procedural silhouettes distinguish equipment categories; these are NOT OEM/CAD geometry.
@@ -17,8 +17,8 @@ export function ArmyVehicleModel({ profile, vehicle, selected, onSelect, palette
   const artillery = profile.id === "k9";
   const material = (id: SystemId) => {
     const state = systemState(vehicle, profile.systems.find(s => s.id === id)?.flag ?? null);
-    return <meshStandardMaterial color={id === "hull" ? palette.fill : palette.ink} roughness={0.7}
-      emissive={selected === id ? palette.selected : palette[state]} emissiveIntensity={selected === id ? 0.32 : state === "ok" ? 0 : 0.22} />;
+    return <meshStandardMaterial color={id === "suspension" ? palette.rubber : id === "hull" ? palette.body : palette.steel} roughness={0.7}
+      emissive={selected === id ? palette.selected : palette[state]} emissiveIntensity={selected === id ? 0.24 : state === "ok" ? 0 : 0.16} />;
   };
   const click = (id: SystemId) => (event: { stopPropagation: () => void }) => { event.stopPropagation(); onSelect(id); };
   return <group>
