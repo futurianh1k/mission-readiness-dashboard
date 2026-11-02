@@ -5,6 +5,7 @@ import { Note, StatusTag } from "@/components/kit";
 import { Button } from "@/components/ui/button";
 import { systemState, systemStateLabel, type SystemId } from "@/lib/vehicle-systems";
 import { equipmentProfiles, getEquipmentProfile, selectEquipment, type EquipmentId } from "@/lib/army-equipment";
+import { MaintenanceSummary } from "@/components/maintenance-summary";
 
 const VehicleScene = lazy(() => import("@/components/vehicle-scene"));
 const icons = { engine: Activity, powertrain: Cog, suspension: Wrench, hull: Shield, armament: Crosshair };
@@ -29,6 +30,7 @@ export function VehicleTwin() {
           const next = selectEquipment(item.id); setEquipmentId(item.id); setVid(next.vehicleId); setSid(next.systemId);
         }} className="h-auto flex-col items-start gap-1 py-2"><span>{item.name}</span><span className="text-[10px] text-muted-foreground">{item.category} · {item.provenance === "source" ? "원본" : "확장 합성 예시"}</span></Button>)}
       </div>
+      <MaintenanceSummary key={equipmentId} profile={profile} />
       <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold">{profile.name} · 정비 검토</h3><p className="text-xs text-muted-foreground">{profile.focus}</p></div>
       {profile.provenance === "illustrative" && <Note title="확장 합성 예시 · 원본 차량과 별도">장비군별 3대의 수치·식별자·센서와 연결 규칙은 임의 작성했습니다. 실제 K2·K808·K9 성능이나 정비 기준이 아닙니다. RUL(h)은 예시 일수 × 8h이며, 기존 120대 분석에 합산하지 않습니다.</Note>}
       <div className="grid min-w-0 gap-4 xl:grid-cols-[185px_minmax(0,1fr)_240px]">
