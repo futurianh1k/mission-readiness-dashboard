@@ -18,6 +18,7 @@ import { Route as FuelScenariosRouteImport } from './routes/fuel-scenarios'
 import { Route as MaintenanceRouteImport } from './routes/maintenance'
 import { Route as SupplyBalanceRouteImport } from './routes/supply-balance'
 import { Route as WaterDemandRouteImport } from './routes/water-demand'
+import { Route as ApiMaintenanceSummaryRouteImport } from './routes/api/maintenance-summary'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -64,6 +65,11 @@ const WaterDemandRoute = WaterDemandRouteImport.update({
   path: '/water-demand',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiMaintenanceSummaryRoute = ApiMaintenanceSummaryRouteImport.update({
+  id: '/api/maintenance-summary',
+  path: '/api/maintenance-summary',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -75,6 +81,7 @@ export interface FileRoutesByFullPath {
   '/maintenance': typeof MaintenanceRoute
   '/supply-balance': typeof SupplyBalanceRoute
   '/water-demand': typeof WaterDemandRoute
+  '/api/maintenance-summary': typeof ApiMaintenanceSummaryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -86,6 +93,7 @@ export interface FileRoutesByTo {
   '/maintenance': typeof MaintenanceRoute
   '/supply-balance': typeof SupplyBalanceRoute
   '/water-demand': typeof WaterDemandRoute
+  '/api/maintenance-summary': typeof ApiMaintenanceSummaryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -98,6 +106,7 @@ export interface FileRoutesById {
   '/maintenance': typeof MaintenanceRoute
   '/supply-balance': typeof SupplyBalanceRoute
   '/water-demand': typeof WaterDemandRoute
+  '/api/maintenance-summary': typeof ApiMaintenanceSummaryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -111,6 +120,7 @@ export interface FileRouteTypes {
     | '/maintenance'
     | '/supply-balance'
     | '/water-demand'
+    | '/api/maintenance-summary'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -122,6 +132,7 @@ export interface FileRouteTypes {
     | '/maintenance'
     | '/supply-balance'
     | '/water-demand'
+    | '/api/maintenance-summary'
   id:
     | '__root__'
     | '/'
@@ -133,6 +144,7 @@ export interface FileRouteTypes {
     | '/maintenance'
     | '/supply-balance'
     | '/water-demand'
+    | '/api/maintenance-summary'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -145,6 +157,7 @@ export interface RootRouteChildren {
   MaintenanceRoute: typeof MaintenanceRoute
   SupplyBalanceRoute: typeof SupplyBalanceRoute
   WaterDemandRoute: typeof WaterDemandRoute
+  ApiMaintenanceSummaryRoute: typeof ApiMaintenanceSummaryRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -212,6 +225,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WaterDemandRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/maintenance-summary': {
+      id: '/api/maintenance-summary'
+      path: '/api/maintenance-summary'
+      fullPath: '/api/maintenance-summary'
+      preLoaderRoute: typeof ApiMaintenanceSummaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -225,6 +245,7 @@ const rootRouteChildren: RootRouteChildren = {
   MaintenanceRoute: MaintenanceRoute,
   SupplyBalanceRoute: SupplyBalanceRoute,
   WaterDemandRoute: WaterDemandRoute,
+  ApiMaintenanceSummaryRoute: ApiMaintenanceSummaryRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
