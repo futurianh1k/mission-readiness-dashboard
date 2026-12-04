@@ -1,26 +1,40 @@
-# Mission Readiness Dashboard
+# Mission Readiness Dashboard (MIL-LOGIX AI)
 
-첨부된 군수물자 모의 분석 데이터(JSON), 실행결과 보고서, 상세 기획서(PRD)를 바탕으로 군수물자 관리 의사결정 지원 대시보드 웹사이트를 만들어줘. 
+합성 군수 데이터로 급수 수요, 차량 정비, 탄약 수송, 유류 수급, 에지 동기화 시나리오를 탐색하는 대시보드입니다. 종합 상황판에서 각 시나리오와 이상 탐지 검토 화면으로 이동할 수 있습니다. 원본 지표와 모의 계산의 가정은 [시나리오별 설계 문서](docs/README.md)에 정리했습니다.
 
-종합 상황판과 5대 시나리오(급수 수요 예측, 장갑차 예측 정비, 탄약 전방 재분배 및 수송, 태세전환기 유류 수급 What-if, 에지 단절 및 동기화) 및 이상 탐지 검토 화면을 구성하고, 모의 데이터 수치와 한계 지표(WAPE, P90 커버리지, OTIF 등)를 직관적으로 탐색할 수 있게 해줘. 모든 화면에 합성 데이터 데모 안내를 포함해줘.
+## 로컬 실행
 
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/1c1bb7d3-611a-40f6-aab5-817ba1c7e558).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Bun 1.4.5에서 검증했습니다. 저장소 루트에서 실행하세요.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install --frozen-lockfile
+bun run dev
 ```
+
+기본 주소는 `http://localhost:5173`입니다. 사이드바에서 테마와 글자 크기를 바꿀 수 있으며 선택은 브라우저에 저장됩니다.
+
+```sh
+bun run test
+bun run lint
+bun run build
+bun run start
+```
+
+프로덕션 서버는 `.output/server/index.mjs`를 실행합니다. 기본 수신 주소는 `0.0.0.0:5173`이며 `HOST`와 `PORT`로 바꿀 수 있습니다.
+
+## AI 정비 초안 설정
+
+정비 화면에서 초안을 생성하려면 `.env.example`을 `.env`로 복사하고 서버 환경을 설정하세요. 기존 `.env`가 있으면 필요한 항목만 수정하세요.
+
+| 환경 변수 | 용도 |
+| --- | --- |
+| `AI_BASE_URL` | Chat Completions API의 기본 URL. 기본값은 `http://127.0.0.1:11434/v1` |
+| `AI_MODEL` | 연결한 서버가 제공하는 모델 이름 |
+| `AI_API_KEY` | 원격 AI 서비스의 접근 키. 루프백 주소에서는 생략 가능 |
+| `AI_REASONING_EFFORT` | 모델이 지원할 때만 설정하는 추론 강도 |
+
+`POST /api/maintenance-summary`는 선택 차종의 서버 측 합성 표본으로 초안을 생성합니다. 기본 상태 파일인 `.data/maintenance-ai-guard.sqlite`에는 요청 간격과 서비스 차단 상태를 저장합니다. 배포 시 서버 계정에 이 디렉터리의 쓰기 권한을 부여하고 재시작 후에도 같은 볼륨을 사용하세요. [정비 초안 설계](docs/design-s2-ai-summary.md)
+
+## 3D 모델
+
+원본 차량은 Quaternius의 CC0 모델을 사용합니다. K2·K808·K9는 Blender에서 생성한 정비 검토용 개념 형상입니다. 온프레미스 뷰어는 네 모델을 모두 `public/models/`에서 읽습니다. 모델 출처, 라이선스와 생성 스크립트는 [모델 크레디트](src/assets/models/CREDITS.md)에 기록했습니다.

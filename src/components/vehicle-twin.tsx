@@ -10,7 +10,7 @@ import { MaintenanceSummary } from "@/components/maintenance-summary";
 const VehicleScene = lazy(() => import("@/components/vehicle-scene"));
 const icons = { engine: Activity, powertrain: Cog, suspension: Wrench, hull: Shield, armament: Crosshair };
 const stateClasses = { ok: "text-ok", warn: "text-warning", bad: "text-destructive" };
-const Loading = () => <div className="flex h-[360px] items-center justify-center bg-background text-sm text-muted-foreground xl:h-[420px]">3D 차량 준비 중…</div>;
+const Loading = () => <div className="flex h-[380px] items-center justify-center bg-background text-sm text-muted-foreground xl:h-[450px]">3D 차량 준비 중…</div>;
 
 export function VehicleTwin() {
   const [equipmentId, setEquipmentId] = useState<EquipmentId>("source");
@@ -28,7 +28,7 @@ export function VehicleTwin() {
       <div className="flex flex-wrap gap-2 border-b pb-4" role="group" aria-label="육군 장비군 선택">
         {equipmentProfiles.map(item => <Button key={item.id} variant={equipmentId === item.id ? "secondary" : "outline"} aria-pressed={equipmentId === item.id} onClick={() => {
           const next = selectEquipment(item.id); setEquipmentId(item.id); setVid(next.vehicleId); setSid(next.systemId);
-        }} className="h-auto flex-col items-start gap-1 py-2"><span>{item.name}</span><span className="text-[10px] text-muted-foreground">{item.category} · {item.provenance === "source" ? "원본" : "확장 합성 예시"}</span></Button>)}
+        }} className="h-auto flex-col items-start gap-1 py-2"><span>{item.name}</span><span className="text-xs text-muted-foreground">{item.category} · {item.provenance === "source" ? "원본" : "확장 합성 예시"}</span></Button>)}
       </div>
       <MaintenanceSummary key={equipmentId} profile={profile} />
       <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold">{profile.name} · 정비 검토</h3><p className="text-xs text-muted-foreground">{profile.focus}</p></div>
@@ -50,9 +50,9 @@ export function VehicleTwin() {
             {profile.systems.map(item => {
               const Icon = icons[item.id];
               const value = systemState(vehicle, item.flag);
-              return <Button key={item.id} size="sm" variant={item.id === sid ? "secondary" : "ghost"} aria-pressed={item.id === sid} onClick={() => setSid(item.id)} className="h-auto min-h-10 flex-col gap-1 whitespace-normal px-1 py-2 text-[11px]">
+              return <Button key={item.id} size="sm" variant={item.id === sid ? "secondary" : "ghost"} aria-pressed={item.id === sid} onClick={() => setSid(item.id)} className="h-auto min-h-10 flex-col gap-1 whitespace-normal px-1 py-2 text-xs">
                 <span className="flex items-center gap-1"><Icon className={stateClasses[value]} />{item.name}</span>
-                <span className={`${stateClasses[value]} text-[10px]`}>{systemStateLabel[value]}</span>
+                <span className={`${stateClasses[value]} text-xs`}>{systemStateLabel[value]}</span>
               </Button>;
             })}
           </div>

@@ -54,8 +54,8 @@ function Page() {
               <XAxis dataKey="day" {...axis} />
               <YAxis {...axis} tickFormatter={(v) => `${v / 1e6}M`} />
               <Tooltip {...chartTooltip} formatter={(v: number) => `${fmt(v)} L`} />
-              <Legend wrapperStyle={{ fontSize: 12 }} />
-              <ReferenceLine y={s.storage_cap_L} stroke="var(--primary)" strokeDasharray="5 5" label={{ value: "저장용량", fill: "var(--primary)", fontSize: 11, position: "insideTopLeft" }} />
+              <Legend wrapperStyle={{ fontSize: 13 }} />
+              <ReferenceLine y={s.storage_cap_L} stroke="var(--primary)" strokeDasharray="5 5" label={{ value: "저장용량", fill: "var(--primary)", fontSize: 12, position: "insideTopLeft" }} />
               {names.map((n, i) => <Line key={n} dataKey={n} stroke={colors[i]} strokeWidth={2} dot />)}
             </LineChart>
           </ResponsiveContainer>

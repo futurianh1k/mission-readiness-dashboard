@@ -19,7 +19,7 @@ const LINKS = [
   { id: "asp-b2", a: "asp" as Id, b: "b2" as Id, label: "ASP→2여단", status: "bad", badge: "통제 구간 1" },
   { id: "b1-b2", a: "b1" as Id, b: "b2" as Id, label: "1·2여단 융통선", status: "ok" },
 ];
-const color = { ok: "var(--success)", warn: "var(--warning)", bad: "var(--destructive)" } as Record<string, string>;
+const color = { ok: "var(--ok)", warn: "var(--warning)", bad: "var(--destructive)" } as Record<string, string>;
 
 const U = 70;
 const iso = (gx: number, gy: number) => ({ x: 120 + (gx + gy) * U, y: 190 + (gy - gx) * U * 0.5 });
@@ -37,14 +37,14 @@ function Block({ id, active, onClick }: { id: Id; active: boolean; onClick: () =
       <polygon points={left} fill="var(--muted)" stroke={stroke} />
       <polygon points={right} fill="var(--secondary)" stroke={stroke} />
       <polygon points={top} fill={active ? "var(--primary)" : "var(--card)"} fillOpacity={active ? 0.5 : 1} stroke={stroke} />
-      <text x={c.x} y={c.y + 32} textAnchor="middle" fontSize={12} fill="var(--foreground)">{n.label}</text>
+      <text x={c.x} y={c.y + 32} textAnchor="middle" fontSize={13} fill="var(--foreground)">{n.label}</text>
     </g>
   );
 }
 
 export function SupplyTwin() {
   const [sel, setSel] = useState<Sel>({ kind: "node", id: "asp" });
-  const items = Object.entries(s.balance).map(([name, b]) => ({ name, ...(b as any) }));
+  const items = Object.entries(s.balance).map(([name, b]) => ({ name, ...b }));
 
   return (
     <div className="grid gap-4 lg:grid-cols-[1fr_300px]">
@@ -69,8 +69,8 @@ export function SupplyTwin() {
                 </circle>
                 {l.badge && (
                   <g transform={`translate(${(p.x + q.x) / 2},${(p.y + q.y) / 2 - 14})`}>
-                    <rect x={-38} y={-10} width={76} height={18} rx={3} fill={color[l.status]} />
-                    <text textAnchor="middle" y={3} fontSize={10} fill="var(--background)" fontWeight={600}>⚠ {l.badge}</text>
+                    <rect x={-44} y={-11} width={88} height={20} rx={3} fill={color[l.status]} />
+                    <text textAnchor="middle" y={4} fontSize={11} fill="var(--background)" fontWeight={600}>⚠ {l.badge}</text>
                   </g>
                 )}
               </g>
@@ -80,7 +80,7 @@ export function SupplyTwin() {
             <Block key={id} id={id} active={sel.kind === "node" && sel.id === id} onClick={() => setSel({ kind: "node", id })} />
           ))}
         </svg>
-        <span className="absolute bottom-2 left-2 text-[10px] text-muted-foreground">가상 배치 · 합성 데이터 · 실선 정상 / 점선 지연·통제</span>
+        <span className="absolute bottom-2 left-2 text-xs text-muted-foreground">가상 배치 · 합성 데이터 · 실선 정상 / 점선 지연·통제</span>
       </div>
       <aside className="rounded border border-border bg-card p-4 text-sm">
         {sel.kind === "node" ? (

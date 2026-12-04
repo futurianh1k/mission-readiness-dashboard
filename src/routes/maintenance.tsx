@@ -69,7 +69,7 @@ function Page() {
           head={["#", "차량번호", "위험 점수", "등급", "엔진시간(h)", "RUL(h)", "RUL(일, 추정)", "센서 플래그"]}
           rows={s.top10_vehicles.map((v, i) => [
             i + 1,
-            <span>{v.vehicle_no} <span className="text-[10px] text-muted-foreground">DEMO</span></span>,
+            <span>{v.vehicle_no} <span className="text-xs text-muted-foreground">DEMO</span></span>,
             <div className="flex items-center gap-2">
               <div className="h-1.5 w-16 rounded bg-muted"><div className="h-full rounded bg-warning" style={{ width: `${v.risk_score * 100}%` }} /></div>
               {v.risk_score.toFixed(3)}

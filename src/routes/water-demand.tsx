@@ -52,7 +52,7 @@ function Page() {
                 <XAxis dataKey="day" {...axis} />
                 <YAxis {...axis} tickFormatter={(v) => `${v / 1000}k`} />
                 <Tooltip {...chartTooltip} formatter={(v: number) => `${fmt(v)} L`} />
-                <ReferenceLine y={s.daily_p90_peak} stroke="var(--chart-4)" strokeDasharray="4 4" label={{ value: `P90 최고 ${fmt(s.daily_p90_peak)}`, fill: "var(--chart-4)", fontSize: 11, position: "insideTopRight" }} />
+                <ReferenceLine y={s.daily_p90_peak} stroke="var(--chart-4)" strokeDasharray="4 4" label={{ value: `P90 최고 ${fmt(s.daily_p90_peak)}`, fill: "var(--chart-4)", fontSize: 12, position: "insideTopRight" }} />
                 <Bar dataKey="p50" fill="var(--chart-1)" />
               </BarChart>
             </ResponsiveContainer>

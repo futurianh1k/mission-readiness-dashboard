@@ -81,8 +81,8 @@ export function FuelInventory() {
             <XAxis dataKey="day" type="number" domain={[0, input.days]} tickFormatter={value => `D+${value}`} {...axis} />
             <YAxis {...axis} width={55} tickFormatter={value => `${value / 1000}k`} />
             <Tooltip {...chartTooltip} labelFormatter={value => `D+${value} · 일말 재고`} formatter={(value: number) => `${fmt(value)} L`} />
-            <Legend wrapperStyle={{ fontSize: 12 }} />
-            <ReferenceLine y={input.capacity} stroke="var(--muted-foreground)" strokeDasharray="4 4" label={{ value: "가정 저장 상한", fill: "var(--muted-foreground)", fontSize: 10, position: "insideTopRight" }} />
+            <Legend wrapperStyle={{ fontSize: 13 }} />
+            <ReferenceLine y={input.capacity} stroke="var(--muted-foreground)" strokeDasharray="4 4" label={{ value: "가정 저장 상한", fill: "var(--muted-foreground)", fontSize: 12, position: "insideTopRight" }} />
             <ReferenceLine x={selectedDay} stroke="var(--primary)" strokeDasharray="2 4" />
             <Line name="기준 (가정)" type="linear" dataKey="baseline" stroke="var(--chart-2)" strokeDasharray="5 4" strokeWidth={2} dot={false} isAnimationActive={false} />
             <Line name="변경 가정" type="linear" dataKey="scenario" stroke="var(--primary)" strokeWidth={2} dot={false} isAnimationActive={false} />
@@ -94,7 +94,7 @@ export function FuelInventory() {
           <div className="mt-4 h-60" role="img" aria-label={`D+${selectedDay} 가정 재고 수불 차트`}>
             <ResponsiveContainer><BarChart data={waterfall} margin={{ top: 10, right: 10, left: 0, bottom: 8 }}>
               <CartesianGrid stroke="var(--border)" vertical={false} />
-              <XAxis dataKey="label" {...axis} interval={0} fontSize={10} />
+              <XAxis dataKey="label" {...axis} interval={0} fontSize={12} />
               <YAxis {...axis} width={55} tickFormatter={value => `${value / 1000}k`} />
               <Tooltip {...chartTooltip} cursor={false} filterNull formatter={(value: number, name: string) => name === "offset" ? null : [`${fmt(value)} L`, "수불량 (절댓값)"]} />
               <Bar dataKey="offset" stackId="stock" fill="none" tooltipType="none" isAnimationActive={false} />

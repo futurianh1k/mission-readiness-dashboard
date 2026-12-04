@@ -45,7 +45,7 @@ function Page() {
               <XAxis dataKey="name" {...axis} />
               <YAxis {...axis} tickFormatter={(v) => fmt(v)} />
               <Tooltip {...chartTooltip} formatter={(v: number) => `${fmt(v)}발`} />
-              <Legend wrapperStyle={{ fontSize: 12 }} />
+              <Legend wrapperStyle={{ fontSize: 13 }} />
               <ReferenceLine y={0} stroke="var(--muted-foreground)" />
               <Bar dataKey="1여단" fill="var(--chart-1)" />
               <Bar dataKey="2여단" fill="var(--chart-2)" />

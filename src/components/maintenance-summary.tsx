@@ -15,7 +15,7 @@ export function MaintenanceSummary({ profile }: { profile: EquipmentProfile }) {
     setText(""); setError(""); setStatus("loading");
     try {
       const response = await fetch("/api/maintenance-summary", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ equipmentId: profile.id }), signal: controller.signal });
-      if (!response.ok) { const body = await response.json(); throw new Error(body.message ?? "AI 요청을 완료하지 못했습니다."); }
+      if (!response.ok) { const body = await response.json().catch(() => ({})); throw new Error(body.message ?? "AI 요청을 완료하지 못했습니다."); }
       if (!response.body) throw new Error("AI 응답이 비어 있습니다.");
       const reader = response.body.getReader(); const decoder = new TextDecoder(); let buffer = ""; let completed = false;
       while (true) {
