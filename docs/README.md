@@ -2,6 +2,8 @@
 
 - [work-log.md](work-log.md) — 작업 내역
 - [conversation-log.md](conversation-log.md) — 대화 기록 요약
+- [presentation/](presentation/) — 발표 자료 (PPTX·PDF, 10장)
+- [images/](images/) — README용 실행 화면 캡처 (2026-12-15)
 - [design-s3-digital-twin.md](design-s3-digital-twin.md) — S3 2.5D 디지털 트윈 설계 결정
 - [design-s2-3d-viewer.md](design-s2-3d-viewer.md) — S2 3D 차량 정비 뷰 설계와 검증
 - [design-s2-ai-summary.md](design-s2-ai-summary.md) — AI 정비 초안의 입력, 스트리밍과 요청 제한
