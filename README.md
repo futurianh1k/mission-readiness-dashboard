@@ -110,6 +110,7 @@ src/
 └─ test/                   Vitest 테스트 10개 파일
 public/models/             GLB 모델 4종 (원본 전차, K2, K808, K9)
 scripts/                   Blender GLB 생성 스크립트
+scripts/exe/               Windows 단일 실행 파일 빌드 스크립트와 런처
 docs/                      설계 명세, 작업·대화 기록, 발표 자료, 화면 캡처
 AGENTS.md                  코딩 에이전트가 지켜야 할 설계 규칙
 ```
@@ -190,6 +191,38 @@ ollama serve
 ```
 
 `.env`에 `AI_MODEL="gpt-oss:20b"`를 지정하고 서버를 다시 시작한다. vLLM이나 LiteLLM도 `/v1/chat/completions`를 제공하면 `AI_BASE_URL`만 바꿔 연결한다.
+
+### Windows 단일 실행 파일
+
+Bun이나 Node.js를 설치하지 않은 Windows PC에서도 `MIL-LOGIX-AI.exe` 파일 하나로 대시보드를 실행할 수 있다. exe 안에는 Bun 런타임, 서버, 9개 화면, 합성 데이터(`src/data/mock.json`과 장비군 합성 표본), GLB 모델 4종이 모두 들어 있다.
+
+**사용 방법**
+
+1. `MIL-LOGIX-AI.exe`를 원하는 폴더에 두고 더블클릭한다.
+2. 콘솔 창에 `실행 중: http://127.0.0.1:5173/`이 표시되면 기본 브라우저가 자동으로 열린다.
+3. 종료하려면 콘솔 창을 닫거나 `Ctrl+C`를 누른다.
+
+| 항목         | 동작                                                                                                       |
+| ------------ | ---------------------------------------------------------------------------------------------------------- |
+| 지원 환경    | Windows 10 1809 이상 또는 Windows 11, x64. 구형 CPU 호환을 위해 baseline 빌드를 사용한다                   |
+| 첫 실행      | 내장 파일을 `%LOCALAPPDATA%\MIL-LOGIX-AI\app\<빌드 ID>\`에 한 번 풀어 둔다. 이후 실행은 바로 시작한다      |
+| 수신 주소    | 기본값은 `127.0.0.1`이라 이 PC에서만 접속할 수 있다. 다른 PC에서 접속하려면 `HOST=0.0.0.0`을 지정한다      |
+| 포트         | 5173이 사용 중이면 5174부터 차례로 빈 포트를 찾는다(최대 20개)                                             |
+| AI 정비 초안 | exe와 같은 폴더의 `.env`에 `AI_MODEL`, `AI_BASE_URL`을 적으면 사용한다. 없으면 화면에 설정 안내를 표시한다 |
+| 데이터 저장  | AI 요청 제한 상태만 `%LOCALAPPDATA%\MIL-LOGIX-AI\data\`에 저장한다. 군수 데이터는 쓰지 않는다              |
+| 실행 옵션    | `--no-browser` 또는 `MLX_NO_BROWSER=1`이면 브라우저를 열지 않는다. `MLX_DATA_DIR`로 저장 위치를 바꾼다     |
+
+글꼴은 인터넷에 연결되어 있으면 Google Fonts에서 받고, 오프라인이면 Windows 기본 글꼴로 표시한다. 서명되지 않은 exe라서 처음 실행할 때 Microsoft Defender SmartScreen 경고가 뜰 수 있다. 이때는 **추가 정보 → 실행**을 선택한다.
+
+**exe 다시 만들기**
+
+어떤 OS에서든 저장소 루트에서 실행하면 `dist-exe/MIL-LOGIX-AI.exe`가 생성된다. 첫 빌드 때 Windows용 Bun 런타임을 내려받는다.
+
+```bash
+bun run build:exe
+```
+
+빌드 스크립트(`scripts/exe/build-exe.ts`)는 프로덕션 빌드 결과를 Bun으로 다시 묶어 런타임 패키지 의존성을 없애고, 정적 파일과 함께 exe에 넣는다. 런처(`scripts/exe/launcher.ts`)가 실행 시 이 파일을 풀어 `bun run start`와 같은 서버를 띄운다. `--target=bun-linux-x64`처럼 대상을 바꾸면 다른 OS용 실행 파일도 만든다.
 
 ## 5. AI 정비 요약 초안
 
@@ -307,6 +340,8 @@ Content-Type: application/json
 | 화면 렌더링       | 9개 화면을 Playwright로 열어 페이지 오류 0건                                                                                |
 | AI 설정 누락 처리 | `AI_MODEL` 미설정 시 "온프레미스 AI 모델(AI_MODEL) 설정이 필요합니다" 안내로 종료                                           |
 | 린트              | `bun run lint` 실패. 기능 오류가 아닌 `prettier/prettier` 형식 위반 637건과 `react-refresh/only-export-components` 경고 9건 |
+
+단일 실행 파일은 2026-12-17에 같은 빌드 스크립트로 Linux x64용 실행 파일을 만들어 확인했다. 저장소 밖의 빈 폴더에서 실행했을 때 9개 화면 모두 페이지 오류가 없었고 GLB 모델도 정상으로 내려받았다. 실행 파일 옆 `.env`를 읽는 것, 포트 충돌 시 다음 포트로 넘어가는 것도 확인했다. 테스트용 OpenAI 호환 스텁에 연결해 AI 초안의 NDJSON 스트리밍, 10초 요청 제한(429), 다른 출처 요청 거부(403)도 확인했다. Windows용 exe(`bun-windows-x64-baseline`)는 같은 코드를 Linux에서 크로스 컴파일한 것이며, 실제 Windows PC에서는 아직 실행해 보지 않았다.
 
 린트의 형식 위반은 `bun run format`으로 일괄 정리할 수 있다. 다만 대량 형식 변경은 Lovable 동기화 이력에 그대로 반영되므로 별도 커밋으로 진행하는 것이 바람직하다.
 
