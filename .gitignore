@@ -11,6 +11,8 @@ node_modules
 dist
 dist-ssr
 .output
+.exe-build
+dist-exe
 .vinxi
 .tanstack/**
 .nitro
